@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>魔塔2</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="layout">
+
+  <aside class="col col-left">
+    <header class="card menu">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">魔塔2</span></div>
+      <nav class="actions">
+        <button type="button" class="btn" data-act="codex" title="怪物手册（X）">手册<kbd>X</kbd></button>
+        <button type="button" class="btn" data-act="travel" title="楼层传送（F）">传送<kbd>F</kbd></button>
+        <button type="button" class="btn" data-act="help" title="帮助（H）">帮助<kbd>H</kbd></button>
+        <button type="button" class="btn btn-quiet" data-act="title">菜单</button>
+      </nav>
+    </header>
+
+    <section class="card place">
+      <p class="region" id="region"></p>
+      <h1 class="floor-title" id="floor-title"></h1>
+      <p class="sub"><span id="floor-lv"></span> · 已走 <b id="steps">0</b> 步</p>
+    </section>
+
+    <section class="card hero">
+      <div class="lv-line">
+        <span class="portrait" data-icon="hero" data-size="40"></span>
+        <span class="lv">Lv <b id="lv">0</b></span>
+        <div class="exp" title="经验"><i id="exp-bar"></i><span id="exp-text"></span></div>
+      </div>
+      <div class="hp-line">
+        <span class="hp-label"><span data-icon="hp" data-size="18"></span>生命</span>
+        <b id="hp"></b><span class="hp-max" id="hp-max"></span>
+        <div class="hp-bar"><i id="hp-bar"></i></div>
+      </div>
+      <ul class="stats">
+        <li class="st-atk"><span><span data-icon="atk" data-size="16"></span>攻击</span><b id="atk"></b></li>
+        <li class="st-def"><span><span data-icon="armor" data-size="16"></span>护甲</span><b id="armor"></b><small class="armor-red" id="armor-red"></small></li>
+        <li class="st-gold"><span><span data-icon="gold" data-size="16"></span>金币</span><b id="gold"></b></li>
+      </ul>
+      <p class="extras" id="extras"></p>
+    </section>
+
+    <section class="card lamp-bar">
+      <button type="button" class="btn" data-act="lamp-up" title="灯符上一层（E）">▲ 上一层<kbd>E</kbd></button>
+      <button type="button" class="btn" data-act="lamp-down" title="灯符下一层（Q）">▼ 下一层<kbd>Q</kbd></button>
+      <button type="button" class="btn lamp-travel" data-act="travel">引路灯符</button>
+    </section>
+
+    <section class="card alloc" id="alloc">
+      <p class="card-title">属性点 <span class="pill" id="points-left">0</span></p>
+      <div id="alloc-rows"></div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-main" id="alloc-ok">确认加点</button>
+        <button type="button" class="btn btn-quiet" id="alloc-clear">清空</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="col col-mid">
+    <div class="board-area">
+      <div class="board-wrap" id="board-wrap">
+        <canvas id="board" aria-label="地图"></canvas>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+    </div>
+    <div class="dpad" id="dpad">
+      <button type="button" class="pad pad-up" data-dir="up" aria-label="上">▲</button>
+      <button type="button" class="pad pad-left" data-dir="left" aria-label="左">◀</button>
+      <button type="button" class="pad pad-right" data-dir="right" aria-label="右">▶</button>
+      <button type="button" class="pad pad-down" data-dir="down" aria-label="下">▼</button>
+    </div>
+  </section>
+
+  <aside class="col col-right">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-on" data-tab="shop">商店</button>
+      <button type="button" class="tab" data-tab="gear">装备</button>
+      <button type="button" class="tab" data-tab="log">札记</button>
+    </div>
+    <section class="card pane" data-pane="shop" id="pane-shop"></section>
+    <section class="card pane" data-pane="gear" id="pane-gear" hidden></section>
+    <section class="card pane" data-pane="log" id="pane-log" hidden><ol class="log" id="log"></ol></section>
+  </aside>
+
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/mapgen.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

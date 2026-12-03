@@ -1,0 +1,11 @@
+# IDE
+.idea/
+*.iml
+
+# 本地助手工具配置
+.claude/
+.workbuddy/
+
+# OS
+.DS_Store
+Thumbs.db

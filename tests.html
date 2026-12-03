@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魔塔2 自检</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #14110f; color: #ece3d6; font: 14px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { color: #a39886; margin: 0 0 14px; }
+  .case { padding: 6px 10px; border-left: 3px solid #555; margin: 4px 0; background: #1c1814; border-radius: 4px; }
+  .pass { border-color: #74d17a; }
+  .fail { border-color: #e0625a; color: #f0a49c; }
+  .info { border-color: #f0a93b; }
+  .case small { display: block; color: #a39886; white-space: pre-wrap; }
+  #summary { font-weight: 700; margin: 12px 0; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #3a322a; background: #2b251f; color: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>魔塔2 自检</h1>
+<p class="lead">对应 design/DESIGN.md 第 13 章。自检会临时动用浏览器存储，结束后恢复原存档。</p>
+<div id="summary">运行中…</div>
+<div id="out"></div>
+<p><button type="button" id="play">再跑一次自动试玩</button></p>
+<script src="js/data.js"></script>
+<script src="js/mapgen.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/selftest.js"></script>
+</body>
+</html>
